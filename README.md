@@ -41,22 +41,25 @@
     <https://github.com/wtnbgo/live2d.git>（`main`）を**サブモジュールごと自動取得**して
     ビルドします。この場合は Git とネットワーク接続が必要です。
 - **Live2D Cubism Core**。ドライバライブラリが Cubism Core を静的リンクするため、
-  環境変数 **`CUBISM_SDK`** に Cubism SDK（Cubism Native、例:
-  `CubismNativeSamples`）のルートを設定してください。ドライバ側 CMake が
-  `$ENV{CUBISM_SDK}/Core`（`Core/include`・`Core/lib/...`）を参照します。
+  環境変数 **`CUBISM_SDK_CORE`** に Cubism SDK（Cubism Native）の **`Core` フォルダ**
+  （`include/`・`lib/`・`CHANGELOG.md` を含む）を設定してください。SDK を展開して
+  `Core` フォルダだけを任意の場所に置けば足ります。ドライバ側 CMake が参照し、
+  `CHANGELOG.md` から読み取った Core のバージョンが動作確認済みのもの
+  （現在 06.00.0001）より古い場合はエラー、新しい場合は警告になります。
+  CubismNativeSamples（stb・サンプルモデル）はドライバ側の submodule から取得されます。
   Cubism SDK / Core のライセンスについては下記「ライセンス」を参照。
 
 > **環境変数について**
-> `LIVE2DLIB_FOLDER` / `CUBISM_SDK` は**システム設定後に開いたシェル**にしか
+> `LIVE2DLIB_FOLDER` / `CUBISM_SDK_CORE` は**システム設定後に開いたシェル**にしか
 > 反映されません。既存のシェルからビルドする場合は
-> `set CUBISM_SDK=...`（PowerShell では `$env:CUBISM_SDK="..."`）で
+> `set CUBISM_SDK_CORE=...`（PowerShell では `$env:CUBISM_SDK_CORE="..."`）で
 > 上書きしてください。
 
 ### 手順 (Windows x86 の例)
 ```sh
 # 環境変数
 set VCPKG_ROOT=D:\vcpkg
-set CUBISM_SDK=D:\work\live2d\CubismNativeSamples
+set CUBISM_SDK_CORE=D:\work\live2d\Core
 # (任意) ローカルのドライバソースを使う場合のみ指定。未設定なら GitHub から自動取得。
 set LIVE2DLIB_FOLDER=D:\work\live2d\live2d
 

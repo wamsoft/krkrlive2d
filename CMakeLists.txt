@@ -10,8 +10,8 @@ set(TPSTUB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../tp_stub CACHE PATH "Path to tp_stu
 include(${TPSTUB_DIR}/krkrz.cmake)
 
 # live2d ドライバライブラリ
-#   Live2D Cubism Core は環境変数 CUBISM_SDK (ドライバ側 CMake が
-#   $ENV{CUBISM_SDK}/Core を参照) から探索される。README.md 参照。
+#   Live2D Cubism Core は環境変数 CUBISM_SDK_CORE (Cubism SDK の Core フォルダ) を
+#   ドライバ側 CMake が参照する (動作確認済みより古い Core はエラー)。README.md 参照。
 option(USE_D3D9 "" OFF)
 option(USE_SHARED "" OFF)
 option(USE_GLES2 "" ON)
