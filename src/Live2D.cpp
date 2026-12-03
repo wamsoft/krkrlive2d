@@ -155,9 +155,22 @@ Live2DDevice::Done()
 
 Live2DDevice::Live2DDevice(tTJSVariant glbase)
  : mLive2DDevice(nullptr)
+#ifdef LIVE2D_MESH
+ , mSink(nullptr)
+#endif
  , mSurfaceWidth(0)
  , mSurfaceHeight(0)
 {
+#ifdef LIVE2D_MESH
+  // GPU 版: 描画は本体の 2D メッシュ描画口で行う (glbase は使わない)
+  if (!Live2DGpuSink::Available())
+      TVPThrowExceptionMessage(TJS_W("Live2DDevice: GPU mode (SDL_GPU) is not active"));
+  mSink = new Live2DGpuSink();
+  ILive2DDevice::InitParam param;
+  memset(&param, 0, sizeof(param));
+  param.sink = mSink;
+  mLive2DDevice = GetRuntime()->CreateDevice(param);
+#else
   tTJSVariantClosure clo = glbase.AsObjectClosureNoAddRef();
   tTJSVariant iface_v;
   if (TJS_FAILED(clo.PropGet(0, TJS_W("GLGetProcAddress"), NULL, &iface_v, NULL)))
@@ -168,14 +181,27 @@ Live2DDevice::Live2DDevice(tTJSVariant glbase)
   memset(&param, 0, sizeof(param));
   param.getProcAddress = glGetProcInterface;
   mLive2DDevice = GetRuntime()->CreateDevice(param);
+#endif
 }
 
 Live2DDevice::~Live2DDevice()
 {
+#ifdef LIVE2D_MESH
+  ULONG remain = 0;
+  if (mLive2DDevice) {
+    remain = mLive2DDevice->Release();
+    mLive2DDevice = nullptr;
+  }
+  // テクスチャの後始末は sink 経由なので、ドライバのデバイスが消えてから消す
+  // (まだ参照が残っているなら sink は残しておく)
+  if (remain == 0) delete mSink;
+  mSink = nullptr;
+#else
   if (mLive2DDevice) {
     mLive2DDevice->Release();
     mLive2DDevice = nullptr;
   }
+#endif
 }
 
 void

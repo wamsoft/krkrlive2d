@@ -3,6 +3,9 @@
 
 #include <vector>
 #include <ilive2d.h>
+#ifdef LIVE2D_MESH
+#include "Live2DGpuSink.h"
+#endif
 
 class Live2DModel;
 class Live2DPlayer;
@@ -37,6 +40,7 @@ class Live2DMatrix {
 /**
  * 描画デバイス
  * OpenGL コンテキストに対して初期化される
+ * (GPU 版は本体の 2D メッシュ描画口で描く。glbase は互換のため受け取るだけ)
  */
 class Live2DDevice
 {
@@ -66,6 +70,9 @@ public:
 
 private:
   ILive2DDevice *mLive2DDevice;
+#ifdef LIVE2D_MESH
+  Live2DGpuSink *mSink;
+#endif
   int mSurfaceWidth;
   int mSurfaceHeight;
 };

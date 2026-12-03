@@ -109,6 +109,25 @@ player2.loadModel(model);
 ```
 詳細・全メソッドは [`manual.tjs`](manual.tjs) を参照。
 
+## GPU 版 (吉里吉里Z の GPU モード = SDL_GPU)
+
+吉里吉里Z を `KRKRZ_CANVAS_GPU=ON` でビルドすると、このプラグインも既定で GPU 版になります
+(`KRKRLIVE2D_GPU` で選べます。GL 版と GPU 版は同じ DLL には同居しません)。GPU 版はドライバの
+**メッシュ出力版** (`USE_MESH`。グラフィックス API を使わず描画列を作るだけ) を使い、描画列を本体の
+2D メッシュ描画口 (tp_stub の `TVPGpuDrawMesh2D`) へ渡して描きます。プラグインは SDL3 もシェーダーも持ちません。
+
+TJS の使い方は GL 版と同じです。`Live2DDevice` には `GLCompositor` 等を渡し
+(GPU モードでなければ例外)、`capture` の中で `onBeginScene` → `render` → `onEndScene` を呼びます。
+
+GL 版との違い:
+
+- マスクはステンシルの 2 値 (縁が硬い)
+- Cubism 5.3 以降のオフスクリーンを使わない。オフスクリーンの不透明度は子へ掛け、合成モードは子へ移す。
+  Atop / Out など α の合成で切り抜く描画は描かず、描画先を読む色の合成 (Darken・Overlay 等) は通常 / 加算で近似する。
+  オフスクリーンに付いたマスクは使わない
+- モザイク (独自拡張) は描かない。裏面の省略はしない
+- `prepareShaders()` / GL コンテキスト復帰は何もしない
+
 ## l2d ファイルの準備
 
 吉里吉里ではパック時にフォルダ構成が失われるのと、パスを無視した
