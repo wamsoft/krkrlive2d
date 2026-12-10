@@ -109,15 +109,20 @@ player2.loadModel(model);
 ```
 詳細・全メソッドは [`manual.tjs`](manual.tjs) を参照。
 
-## GPU 版 (吉里吉里Z の GPU モード = SDL_GPU)
+## GPU 版 (2D メッシュ描画口で描く版。吉里吉里Z の GPU モード / OpenGL ES 版)
 
 吉里吉里Z を `KRKRZ_CANVAS_GPU=ON` でビルドすると、このプラグインも既定で GPU 版になります
 (`KRKRLIVE2D_GPU` で選べます。GL 版と GPU 版は同じ DLL には同居しません)。GPU 版はドライバの
 **メッシュ出力版** (`USE_MESH`。グラフィックス API を使わず描画列を作るだけ) を使い、描画列を本体の
 2D メッシュ描画口 (tp_stub の `TVPGpuDrawMesh2D`) へ渡して描きます。プラグインは SDL3 もシェーダーも持ちません。
 
+GPU 版の DLL は GPU モードの本体に加えて **OpenGL ES 版の本体 (2026-12-10 以降) でも動きます**
+(本体が 2D メッシュ描画口を GL でも実装したため。使えるかは `TVPGpuGetHostApi` の有無で見ます)。
+Windows x64 の SDL 版・WINVER の本体で、サンプル 5 体と行列つきの絵が GPU モードの本体と差 2 以内なのを確認しました。
+ただし下の «GL 版との違い» は OpenGL ES 版の本体で使っても同じです。
+
 TJS の使い方は GL 版と同じです。`Live2DDevice` には `GLCompositor` 等を渡し
-(GPU モードでなければ例外)、`capture` の中で `onBeginScene` → `render` → `onEndScene` を呼びます。
+(2D メッシュ描画口を持たない本体では例外)、`capture` の中で `onBeginScene` → `render` → `onEndScene` を呼びます。
 
 GL 版との違い:
 

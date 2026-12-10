@@ -164,7 +164,7 @@ Live2DDevice::Live2DDevice(tTJSVariant glbase)
 #ifdef LIVE2D_MESH
   // GPU 版: 描画は本体の 2D メッシュ描画口で行う (glbase は使わない)
   if (!Live2DGpuSink::Available())
-      TVPThrowExceptionMessage(TJS_W("Live2DDevice: GPU mode (SDL_GPU) is not active"));
+      TVPThrowExceptionMessage(TJS_W("Live2DDevice: the engine has no 2D mesh drawing (GPU mode or OpenGL ES build required)"));
   mSink = new Live2DGpuSink();
   ILive2DDevice::InitParam param;
   memset(&param, 0, sizeof(param));

@@ -60,7 +60,14 @@ Live2DGpuSink::~Live2DGpuSink()
 bool
 Live2DGpuSink::Available()
 {
-  return TVPGpuGetDevice() != nullptr;
+  // 本体が 2D メッシュの描画口を持つか (GPU モードと、OpenGL ES 版の本体)。
+  // SDL_GPU のデバイスは要らないので TVPGpuGetDevice ではなく関数表の有無で見る。
+  // 関数表を持たない古い本体では TVPGpuGetHostApi が無い (呼ぶと例外) ので、そのときはデバイスで見る
+  try {
+    return TVPGpuGetHostApi() != nullptr;
+  } catch (...) {
+    return TVPGpuGetDevice() != nullptr;
+  }
 }
 
 void *
