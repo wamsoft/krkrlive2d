@@ -64,7 +64,7 @@ set CUBISM_SDK_CORE=D:\work\live2d\Core
 set LIVE2DLIB_FOLDER=D:\work\live2d\live2d
 
 # 構成（プリセットは CMakePresets.json 参照: x86-windows / x64-windows /
-#       x64-linux / arm64-android / arm64-ios / arm64-nx 等）
+#       x64-linux / arm64-android / arm64-ios 等）
 cmake --preset x86-windows
 
 # ビルド
@@ -80,11 +80,11 @@ make PRESET=x86-windows BUILD_TYPE=Release
 
 ## 使い方（概略）
 
-`Live2DDevice` のコンストラクタには **`oglbase`**（`GetProcAddress` を保持する
+`Live2DDevice` のコンストラクタには **`oglbase`**（`GLGetProcAddress` を保持する
 OpenGL コンテキストオブジェクト）を渡します。これには以下のいずれかを指定できます。
 
 - **`krkrgles` プラグイン**が提供する OpenGL コンテキストオブジェクト
-- **新しい吉里吉里Z の `OGLDrawDevice`**（本体組み込みの OpenGL 描画デバイス）
+- **`Window`**（本体組み込みの OpenGL 描画 = `OGLDrawDevice` を使う構成の場合。`OGLDrawDevice` 自身は渡せません）
 
 いずれの場合も、`Live2DDevice` は**生成時にカレントだった GL コンテキスト**に対して
 初期化されます。`onBeginScene` / `onEndScene` / `prepareShaders` も**同じコンテキスト**で
@@ -92,7 +92,7 @@ OpenGL コンテキストオブジェクト）を渡します。これには以�
 
 ```tjs
 // --- 描画用プレイヤーとして使う ---
-var dev = new Live2DDevice(oglbase);   // oglbase = krkrgles または OGLDrawDevice
+var dev = new Live2DDevice(oglbase);   // oglbase = krkrgles の GLESAdaptor または Window
 dev.prepareShaders();                  // (任意) シェーダ事前コンパイル
 var player = new Live2DPlayer(dev);
 player.load("model.l2d");              // モデルファイル読み込み
