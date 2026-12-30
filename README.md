@@ -31,7 +31,8 @@
 ### 前提
 - Visual Studio (MSVC, C++17) / CMake 3.16+ / Ninja / Git
 - [vcpkg](https://github.com/microsoft/vcpkg)（`VCPKG_ROOT` 環境変数を設定）。
-  依存は `vcpkg.json` に記載（`minizip-ng`）。
+  このプラグイン自身が vcpkg から入れるライブラリはありません（`.l2d` の読み込みに使う
+  minizip-ng は、下のドライバライブラリの CMake が取得します）。
 - 吉里吉里 `tp_stub`（既定では `../tp_stub`。`TPSTUB_DIR` で変更可）
 - **Live2D ドライバライブラリ**（GLES2 / GLAD 版）。取得方法は下記の2通りで、
   `CMakeLists.txt` が自動判定します。
