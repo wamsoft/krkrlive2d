@@ -50,7 +50,14 @@ public:
     // Win32 の IStream ではなく iTJSBinaryStream を使うことで、
     // 新旧いずれの tp_stub でもコンパイルできる。
     ttstr name = convertUtf8StringToTtstr(filename, strlen(filename));
-    mStream = TVPCreateStream(name, TJS_BS_READ);
+    // TVPCreateStream は無いファイルを開こうとすると NULL を返さず例外を投げる。
+    // ドライバは任意のファイル (<モデル名>.vmotion3.json など) を「あれば読む」
+    // 形で開きに来るので、ここで受けて「無い」(false) として返す。
+    try {
+      mStream = TVPCreateStream(name, TJS_BS_READ);
+    } catch (...) {
+      mStream = NULL;
+    }
     if (mStream) {
       mSize = (size_t)mStream->GetSize();
       mPosition = 0;
