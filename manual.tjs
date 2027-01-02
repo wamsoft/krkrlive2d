@@ -130,6 +130,11 @@ class Live2DPlayer {
     function Live2DPlayer(device);
 
     /**
+     * コンストラクタに渡した Live2DDevice
+     */
+    property device { getter; }
+
+    /**
      * 内容消去
      */
     function clear();
