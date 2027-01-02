@@ -1,6 +1,7 @@
 // GPU 版の描画部: ドライバのメッシュ出力版の描画列 → 本体の 2D メッシュ描画口
 // (説明は Live2DGpuSink.h)
 #include "tp_stub.h"
+#include "krkrz_log.h"
 #include "Live2DGpuSink.h"
 
 #ifdef LIVE2D_MESH
@@ -42,7 +43,7 @@ const char *ColorBlendName(int blend)
 
 void Warn(const char *message)
 {
-  TVPAddLog(ttstr(TJS_W("krkrlive2d(GPU): ")) + ttstr(message));
+  KRKRZ_LOG_WARNING(ttstr(TJS_W("GPU: ")) + ttstr(message));
 }
 
 }

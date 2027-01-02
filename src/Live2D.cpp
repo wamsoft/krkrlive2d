@@ -1,4 +1,5 @@
 #include <ncbind.hpp>
+#include "krkrz_log.h"
 #include <memory>
 
 #include "Live2D.h"
@@ -111,7 +112,14 @@ static ILive2DRuntime *sRuntime = nullptr;
 
 static void logfunc(const char *message) {
   ttstr msg = convertUtf8StringToTtstr(message);
-  TVPAddLog(msg);
+  // Cubism の行は "[CSM][E]..." のように重さの印を持つ
+  const char *mark = strstr(message, "[CSM][");
+  switch (mark ? mark[6] : 'I') {
+  case 'E': KRKRZ_LOG_ERROR(msg); break;
+  case 'W': KRKRZ_LOG_WARNING(msg); break;
+  case 'D': case 'V': KRKRZ_LOG_DEBUG(msg); break;
+  default:  KRKRZ_LOG_INFO(msg); break;
+  }
 }
 
 // --------------------------------------------------------
